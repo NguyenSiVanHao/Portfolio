@@ -1,0 +1,200 @@
+.contactSection {
+  padding: 100px 0;
+  position: relative;
+}
+
+.header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.sectionLabel {
+  composes: section-label from global;
+  display: inline-flex;
+  margin-bottom: 1.25rem;
+}
+
+.divider {
+  composes: section-divider from global;
+}
+
+.title {
+  margin-bottom: 0.75rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* Two-column grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.card {
+  padding: 2.25rem;
+  height: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: rgba(0, 229, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.06);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Chips */
+.chipsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+.chipActive {
+  background: rgba(0, 229, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.25);
+  color: var(--accent-color);
+}
+
+/* JSON Panel */
+.jsonPanel {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.jsonHeader {
+  height: 38px;
+  background: rgba(15, 16, 22, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.jsonBody {
+  flex: 1;
+  padding: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.75;
+  background: rgba(8, 8, 12, 0.95);
+  color: #abb2bf;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.jsonKey {
+  color: #e06c75;
+}
+
+.jsonStr {
+  color: #98c379;
+}
+
+.jsonBool {
+  color: #d19a66;
+}
+
+.jsonBrace {
+  color: #636d83;
+}
+
+.jsonLine {
+  padding-left: 1.5rem;
+}
+
+.errorMsg {
+  font-size: 0.82rem;
+  color: #e06c75;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem;
+  }
+}

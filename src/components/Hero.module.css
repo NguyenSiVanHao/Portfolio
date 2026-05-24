@@ -1,0 +1,177 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 140px 0 80px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  composes: section-label from global;
+  align-self: flex-start;
+  width: auto;
+}
+
+.title {
+  margin-bottom: 1.25rem;
+  line-height: 1.1;
+}
+
+.titleHighlight {
+  display: inline;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-normal);
+  background: transparent;
+}
+
+.secondaryBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateY(-2px);
+}
+
+/* IDE Widget */
+.ideCard {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ideHeader {
+  height: 40px;
+  background: rgba(15, 16, 22, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ideButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.ideDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ideDotClose { background-color: #ff5f57; }
+.ideDotMinimize { background-color: #febc2e; }
+.ideDotMaximize { background-color: #28c840; }
+
+.ideTitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.ideBody {
+  padding: 1.5rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  background: rgba(8, 8, 12, 0.95);
+  min-height: 340px;
+  color: #abb2bf;
+  position: relative;
+  overflow-x: auto;
+}
+
+.codeLine {
+  min-height: 1.35rem;
+  white-space: pre;
+}
+
+.lineNum {
+  display: inline-block;
+  width: 28px;
+  color: rgba(255, 255, 255, 0.12);
+  text-align: right;
+  margin-right: 1.25rem;
+  user-select: none;
+  font-size: 0.72rem;
+}
+
+/* Syntax highlight tokens */
+.kw { color: #c678dd; }
+.str { color: #98c379; }
+.fn { color: #61afef; }
+.var { color: #e06c75; }
+.num { color: #d19a66; }
+.cmt { color: #5c6370; font-style: italic; }
+.sym { color: #56b6c2; }
+.prop { color: #e5c07b; }
+
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background-color: var(--accent-color);
+  margin-left: 1px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 120px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
